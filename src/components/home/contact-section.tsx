@@ -8,11 +8,10 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-const contactInfo = [
+const defaultContactInfo = [
   {
     title: "Office Address",
-    description:
-      "Head Office Karachi, Sindh, Pakistan",
+    description: "Head Office Karachi, Sindh, Pakistan",
     icon: MapPin,
   },
   {
@@ -52,7 +51,49 @@ const contactInfo = [
   },
 ];
 
-export default function ContactSection() {
+type ContactSectionProps = {
+  data?: {
+    email?: string;
+    phone?: string;
+    address?: string;
+  };
+};
+
+export default function ContactSection({ data }: ContactSectionProps = {}) {
+  let contactInfo = defaultContactInfo;
+  if (data) {
+    const list: typeof defaultContactInfo = [];
+    if (data.address) {
+      list.push({
+        title: "Office Address",
+        description: data.address,
+        icon: MapPin,
+      });
+    }
+    if (data.email) {
+      const emails = data.email.split(",").map((e) => e.trim());
+      emails.forEach((e) => {
+        list.push({
+          title: "Email Address",
+          description: e,
+          icon: Mail,
+        });
+      });
+    }
+    if (data.phone) {
+      const phones = data.phone.split(",").map((p) => p.trim());
+      phones.forEach((p) => {
+        list.push({
+          title: "Phone Number",
+          description: p,
+          icon: Phone,
+        });
+      });
+    }
+    if (list.length > 0) {
+      contactInfo = list;
+    }
+  }
   return (
     <section className="relative overflow-hidden bg-[#F8F6F7] py-32">
       {/* Background Glow */}

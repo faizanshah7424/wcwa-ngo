@@ -4,7 +4,7 @@ import CountUp from "react-countup";
 import Container from "../common/container";
 import FadeUp from "../common/fade-up";
 
-const stats = [
+const defaultStats = [
   {
     number: 10000,
     suffix: "+",
@@ -27,7 +27,16 @@ const stats = [
   },
 ];
 
-export default function ImpactSection() {
+type ImpactProps = {
+  data?: {
+    title: string;
+    number: number;
+    suffix?: string;
+  }[];
+};
+
+export default function ImpactSection({ data }: ImpactProps = {}) {
+  const stats = data && data.length > 0 ? data : defaultStats;
   return (
     <section className="relative overflow-hidden bg-[#F8F6F7] py-32">
       {/* Background Glow */}

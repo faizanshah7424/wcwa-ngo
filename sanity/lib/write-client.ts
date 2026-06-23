@@ -1,21 +1,12 @@
 import { createClient } from "next-sanity";
+import { apiVersion, dataset, projectId } from "../env";
 
-export const writeClient =
-  createClient({
-    projectId:
-      process.env
-        .NEXT_PUBLIC_SANITY_PROJECT_ID,
+const token = process.env.SANITY_API_TOKEN;
 
-    dataset:
-      process.env
-        .NEXT_PUBLIC_SANITY_DATASET,
-
-    apiVersion:
-      process.env
-        .NEXT_PUBLIC_SANITY_API_VERSION,
-
-    token:
-      process.env.SANITY_API_TOKEN,
-
-    useCdn: false,
-  });
+export const writeClient = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: false,
+  token,
+});

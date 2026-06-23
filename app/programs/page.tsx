@@ -9,11 +9,24 @@ import {
 } from "lucide-react";
 
 import Container from "@/src/components/common/container";
+import FadeUp from "@/src/components/common/fade-up";
+import { client } from "@/sanity/lib/client";
+import { programsQuery } from "@/sanity/lib/queries";
 
-const programs = [
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  education: GraduationCap,
+  women: HeartHandshake,
+  child: ShieldCheck,
+  health: HeartPulse,
+  livelihood: BriefcaseBusiness,
+  climate: CloudSun,
+  relief: HandHelping,
+};
+
+const defaultPrograms = [
   {
     title: "Education",
-    icon: GraduationCap,
+    category: "education",
     description:
       "Improving access to quality education for children and vulnerable communities.",
     activities: [
@@ -27,7 +40,7 @@ const programs = [
   },
   {
     title: "Women Empowerment",
-    icon: HeartHandshake,
+    category: "women",
     description:
       "Empowering women through leadership, vocational skills, and livelihood support.",
     activities: [
@@ -40,7 +53,7 @@ const programs = [
   },
   {
     title: "Child Protection",
-    icon: ShieldCheck,
+    category: "child",
     description:
       "Protecting children through safeguarding and community-based mechanisms.",
     activities: [
@@ -52,7 +65,7 @@ const programs = [
   },
   {
     title: "Health & Nutrition",
-    icon: HeartPulse,
+    category: "health",
     description:
       "Strengthening maternal health, hygiene, and nutrition awareness.",
     activities: [
@@ -64,7 +77,7 @@ const programs = [
   },
   {
     title: "Livelihood Support",
-    icon: BriefcaseBusiness,
+    category: "livelihood",
     description:
       "Building sustainable income opportunities for vulnerable households.",
     activities: [
@@ -76,7 +89,7 @@ const programs = [
   },
   {
     title: "Climate Resilience",
-    icon: CloudSun,
+    category: "climate",
     description:
       "Helping communities prepare for climate and disaster risks.",
     activities: [
@@ -88,7 +101,7 @@ const programs = [
   },
   {
     title: "Humanitarian Assistance",
-    icon: HandHelping,
+    category: "relief",
     description:
       "Providing emergency relief and recovery support during crises.",
     activities: [
@@ -100,28 +113,31 @@ const programs = [
   },
 ];
 
-export default function ProgramsPage() {
+export default async function ProgramsPage() {
+  const programsData = await client.fetch(programsQuery);
+  const displayPrograms = programsData && programsData.length > 0 ? programsData : defaultPrograms;
   return (
-    <main className="bg-white">
+    <main className="bg-[#FCFAFB]">
       {/* Hero */}
-      <section className="bg-slate-50 py-24 lg:py-32">
-        <Container>
+      <section className="relative overflow-hidden bg-[#1A1A1F] py-28 text-white lg:py-36">
+        <div className="absolute left-0 top-0 h-[400px] w-[400px] rounded-full bg-[#A81D8D]/15 blur-[120px]" />
+        <div className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-[#D946EF]/10 blur-[120px]" />
+
+        <Container className="relative z-10">
           <div className="max-w-4xl">
-            <span className="font-semibold uppercase tracking-widest text-blue-900">
+            <span className="inline-flex rounded-full border border-white/10 bg-white/10 px-5 py-2 text-sm font-semibold uppercase tracking-widest text-[#F4B7EA] backdrop-blur-md">
               Our Programs
             </span>
 
-            <h1 className="mt-5 text-5xl font-extrabold text-slate-900 lg:text-7xl">
-              Programs That
-              Transform Lives
+            <h1 className="mt-6 text-5xl font-black leading-tight lg:text-7xl">
+              Programs That <br />
+              <span className="bg-gradient-to-r from-[#F4B7EA] via-[#D946EF] to-white bg-clip-text text-transparent">
+                Transform Lives
+              </span>
             </h1>
 
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-600">
-              WCWA works across multiple sectors
-              to empower marginalized
-              communities and improve lives
-              through sustainable development
-              and humanitarian initiatives.
+            <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-300">
+              WCWA works across multiple sectors to empower marginalized communities and improve lives through sustainable development and humanitarian initiatives.
             </p>
           </div>
         </Container>
@@ -131,49 +147,53 @@ export default function ProgramsPage() {
       <section className="py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-2">
-            {programs.map((program, index) => {
-              const Icon = program.icon;
+            {displayPrograms.map((program: any, index: number) => {
+              const Icon = iconMap[program.category?.toLowerCase() || "relief"] || HandHelping;
+              const activities = program.activities && program.activities.length > 0
+                ? program.activities
+                : program.longDescription
+                  ? program.longDescription.split(/,|\n/).map((a: string) => a.trim()).filter(Boolean)
+                  : [];
 
               return (
-                <div
-                  key={index}
-                  className="group rounded-[36px] border border-slate-100 bg-white p-10 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
-                >
-                  {/* Icon */}
-                  <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-blue-100 transition duration-300 group-hover:bg-blue-900">
-                    <Icon className="h-10 w-10 text-blue-900 transition duration-300 group-hover:text-white" />
-                  </div>
-
-                  {/* Title */}
-                  <h2 className="mt-8 text-3xl font-bold text-slate-900">
-                    {program.title}
-                  </h2>
-
-                  {/* Description */}
-                  <p className="mt-4 text-lg leading-8 text-slate-600">
-                    {program.description}
-                  </p>
-
-                  {/* Activities */}
-                  <div className="mt-8">
-                    <h3 className="font-semibold text-slate-900">
-                      Key Activities
-                    </h3>
-
-                    <div className="mt-4 flex flex-wrap gap-3">
-                      {program.activities.map(
-                        (activity) => (
-                          <span
-                            key={activity}
-                            className="rounded-full bg-slate-100 px-4 py-2 text-sm text-slate-700"
-                          >
-                            {activity}
-                          </span>
-                        )
-                      )}
+                <FadeUp key={index}>
+                  <div className="group h-full rounded-[36px] border border-[#A81D8D]/10 bg-white p-8 md:p-10 shadow-[0_15px_50px_rgba(0,0,0,0.03)] transition duration-500 hover:-translate-y-2 hover:border-[#A81D8D]/25 hover:shadow-[0_20px_60px_rgba(168,29,141,0.1)]">
+                    {/* Icon */}
+                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-[#A81D8D]/10 transition duration-300 group-hover:bg-[#8B1775]">
+                      <Icon className="h-10 w-10 text-[#8B1775] transition duration-300 group-hover:text-white" />
                     </div>
+
+                    {/* Title */}
+                    <h2 className="mt-8 text-3xl font-bold text-slate-900">
+                      {program.title}
+                    </h2>
+
+                    {/* Description */}
+                    <p className="mt-4 text-lg leading-8 text-slate-600">
+                      {program.description}
+                    </p>
+
+                    {/* Activities */}
+                    {activities.length > 0 && (
+                      <div className="mt-8">
+                        <h3 className="font-bold text-slate-900 tracking-wide text-sm uppercase text-[#8B1775]">
+                          Key Activities
+                        </h3>
+
+                        <div className="mt-4 flex flex-wrap gap-2.5">
+                          {activities.map((activity: string) => (
+                            <span
+                              key={activity}
+                              className="rounded-full bg-[#A81D8D]/5 border border-[#A81D8D]/5 px-4 py-2 text-sm font-medium text-[#8B1775]"
+                            >
+                              {activity}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
+                </FadeUp>
               );
             })}
           </div>
@@ -181,21 +201,19 @@ export default function ProgramsPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-blue-900 py-24 text-white">
+      <section className="pb-24">
         <Container>
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-4xl font-bold lg:text-5xl">
-              Join Us In Creating
-              Sustainable Change
+          <div className="rounded-[48px] bg-gradient-to-br from-[#A81D8D] via-[#8B1775] to-[#6E125F] px-10 py-20 text-center text-white shadow-[0_25px_80px_rgba(168,29,141,0.25)] lg:px-20">
+            <h2 className="text-4xl font-black lg:text-6xl">
+              Join Us In Creating <br />
+              <span className="text-[#F6C6EC]">Sustainable Change</span>
             </h2>
 
-            <p className="mt-6 text-lg leading-8 text-blue-100">
-              Together we can empower women,
-              children, and vulnerable
-              communities across Pakistan.
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-purple-100">
+              Together we can empower women, children, and vulnerable communities across Pakistan.
             </p>
 
-            <button className="mt-10 rounded-full bg-white px-8 py-4 font-semibold text-blue-900 transition hover:scale-105">
+            <button className="mt-10 rounded-full bg-white px-8 py-4 font-bold text-[#8B1775] transition duration-300 hover:scale-105 hover:shadow-lg">
               Partner With WCWA
             </button>
           </div>
@@ -203,4 +221,4 @@ export default function ProgramsPage() {
       </section>
     </main>
   );
-}
+}

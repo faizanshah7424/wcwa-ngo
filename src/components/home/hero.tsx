@@ -3,130 +3,106 @@
 import Image from "next/image";
 import Container from "../common/container";
 import { urlFor } from "@/sanity/lib/image";
+import Link from "next/link";
 
 type HeroProps = {
-  data: {
-    heroTitle: string;
-    heroSubtitle: string;
-    heroImage: any;
-    buttonOne: string;
-    buttonTwo: string;
+  data?: {
+    heroTitle?: string;
+    heroSubtitle?: string;
+    heroImage?: Parameters<typeof urlFor>[0];
   };
 };
 
-export default function Hero({
-  data,
-}: HeroProps) {
+export default function Hero({ data }: HeroProps = {}) {
+  const heroTitle =
+    data?.heroTitle || "Women & Children Welfare Association";
+
+  const heroSubtitle =
+    data?.heroSubtitle ||
+    "Empowering women and children through education, healthcare, humanitarian relief, and sustainable community development across Pakistan.";
+
+  const heroImage = data?.heroImage;
+
   return (
     <section className="relative min-h-screen overflow-hidden">
-      {/* Background Image */}
+      {/* BACKGROUND IMAGE */}
       <div className="absolute inset-0">
         <Image
           src={
-            data?.heroImage
-              ? urlFor(
-                  data.heroImage
-                ).url()
+            heroImage
+              ? urlFor(heroImage).url()
               : "/bg.png"
           }
-          alt="WCWA NGO"
+          alt="WCWA NGO Hero"
           fill
           priority
           sizes="100vw"
           className="object-cover"
         />
 
-        {/* Dark Overlay */}
+        {/* DARK OVERLAY */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/40" />
       </div>
 
       <Container>
-        <div className="relative z-10 flex min-h-[90vh] items-center">
+        {/* HERO CONTENT */}
+        <div className="relative z-20 flex min-h-[90vh] items-center">
           <div className="max-w-3xl text-white">
-            {/* Badge */}
+
+            {/* BADGE */}
             <div className="inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-2">
-              <span className="text-sm font-semibold tracking-wide text-white">
-                Empowering Women &
-                Children Across Pakistan
+              <span className="text-sm font-semibold">
+                Empowering Women & Children Across Pakistan
               </span>
             </div>
 
-            {/* Title */}
+            {/* TITLE */}
             <h1 className="mt-8 text-5xl font-black leading-tight lg:text-7xl">
-              {data?.heroTitle}
+              {heroTitle}
             </h1>
 
-            {/* Subtitle */}
+            {/* SUBTITLE */}
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200 lg:text-xl">
-              {data?.heroSubtitle}
+              {heroSubtitle}
             </p>
 
-            {/* Buttons */}
-            <div className="mt-10 flex flex-wrap gap-5">
-              <button className="rounded-full bg-[#A81D8D] px-8 py-4 text-lg font-bold text-white shadow-xl transition duration-300 hover:scale-105 hover:bg-[#8B1775]">
-                {data?.buttonOne}
-              </button>
-
-              <button className="rounded-full border border-white/20 bg-white/10 px-8 py-4 text-lg font-semibold text-white transition hover:bg-white/20">
-                {data?.buttonTwo}
-              </button>
+            {/* CTA BUTTON */}
+            <div className="relative z-30 mt-10 flex flex-wrap gap-5">
+              <Link
+                href="/donate"
+                className="inline-flex rounded-full bg-purple-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-purple-700"
+              >
+                Donate Now
+              </Link>
             </div>
+
           </div>
         </div>
 
-        {/* Floating Cards */}
+        {/* FEATURE CARDS */}
         <div className="relative z-20 -mt-16 grid gap-6 pb-16 md:grid-cols-3">
-          {/* Card 1 */}
-          <div className="rounded-[30px] bg-[#A81D8D] p-8 text-white shadow-2xl transition duration-300 hover:-translate-y-2">
-            <h3 className="text-2xl font-bold">
-              Education Support
-            </h3>
 
-            <p className="mt-4 leading-7 text-purple-100">
-              Supporting schools,
-              literacy programs, and
-              access to quality education
-              for vulnerable children.
+          <div className="rounded-[30px] bg-[#A81D8D] p-8 text-white shadow-2xl transition hover:-translate-y-2">
+            <h3 className="text-2xl font-bold">Education Support</h3>
+            <p className="mt-4 text-purple-100">
+              Supporting schools, literacy programs, and access to education.
             </p>
-
-            <button className="mt-6 rounded-full border border-white/20 px-5 py-2 transition hover:bg-white/10">
-              Learn More
-            </button>
           </div>
 
-          {/* Card 2 */}
-          <div className="rounded-[30px] bg-[#8B1775] p-8 text-white shadow-2xl transition duration-300 hover:-translate-y-2">
-            <h3 className="text-2xl font-bold">
-              Women Empowerment
-            </h3>
-
-            <p className="mt-4 leading-7 text-purple-100">
-              Skills development,
-              leadership, and livelihood
-              opportunities for women.
+          <div className="rounded-[30px] bg-[#8B1775] p-8 text-white shadow-2xl transition hover:-translate-y-2">
+            <h3 className="text-2xl font-bold">Women Empowerment</h3>
+            <p className="mt-4 text-purple-100">
+              Skills development and livelihood opportunities for women.
             </p>
-
-            <button className="mt-6 rounded-full border border-white/20 px-5 py-2 transition hover:bg-white/10">
-              Learn More
-            </button>
           </div>
 
-          {/* Card 3 */}
-          <div className="rounded-[30px] bg-[#70145F] p-8 text-white shadow-2xl transition duration-300 hover:-translate-y-2">
-            <h3 className="text-2xl font-bold">
-              Humanitarian Relief
-            </h3>
-
-            <p className="mt-4 leading-7 text-purple-100">
-              Emergency response,
-              disaster relief, and food
-              assistance for families.
+          <div className="rounded-[30px] bg-[#70145F] p-8 text-white shadow-2xl transition hover:-translate-y-2">
+            <h3 className="text-2xl font-bold">Humanitarian Relief</h3>
+            <p className="mt-4 text-purple-100">
+              Emergency response and food assistance for families.
             </p>
-
-            <button className="mt-6 rounded-full border border-white/20 px-5 py-2 transition hover:bg-white/10">
-              Learn More
-            </button>
           </div>
+
         </div>
       </Container>
     </section>

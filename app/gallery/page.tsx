@@ -1,142 +1,64 @@
-import Image from "next/image";
 import Container from "@/src/components/common/container";
+import GalleryClient from "./gallery-client";
+import { client } from "@/sanity/lib/client";
+import { galleryQuery } from "@/sanity/lib/queries";
+import type { Metadata } from "next";
 
-const gallery = [
-  {
-    image: "/gallery/1.jpg",
-    title: "Education Program",
-    category: "Education",
-  },
-  {
-    image: "/gallery/2.jpg",
-    title: "Women Empowerment",
-    category: "Women",
-  },
-  {
-    image: "/gallery/3.jpg",
-    title: "Health Awareness",
-    category: "Health",
-  },
-  {
-    image: "/gallery/4.jpg",
-    title: "Humanitarian Support",
-    category: "Relief",
-  },
-  {
-    image: "/gallery/5.jpg",
-    title: "Community Development",
-    category: "Community",
-  },
-  {
-    image: "/gallery/6.jpg",
-    title: "Climate Resilience",
-    category: "Climate",
-  },
-];
+export const metadata: Metadata = {
+  title: "Moments of Impact Gallery - WCWA NGO",
+  description: "Explore photos of the moments of community uplift, education programs, and relief efforts by WCWA.",
+};
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const galleryData = await client.fetch(galleryQuery);
+
   return (
-    <main className="bg-white">
+    <main className="bg-[#FCFAFB]">
       {/* Hero */}
-      <section className="bg-slate-50 py-24 lg:py-32">
-        <Container>
+      <section className="relative overflow-hidden bg-[#1A1A1F] py-28 text-white lg:py-36">
+        <div className="absolute left-0 top-0 h-[400px] w-[400px] rounded-full bg-[#A81D8D]/15 blur-[120px]" />
+        <div className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-[#D946EF]/10 blur-[120px]" />
+
+        <Container className="relative z-10">
           <div className="max-w-4xl">
-            <span className="font-semibold uppercase tracking-widest text-blue-900">
+            <span className="inline-flex rounded-full border border-white/10 bg-white/10 px-5 py-2 text-sm font-semibold uppercase tracking-widest text-[#F4B7EA] backdrop-blur-md">
               Gallery
             </span>
 
-            <h1 className="mt-5 text-5xl font-extrabold text-slate-900 lg:text-7xl">
-              Moments Of
-              Community Impact
+            <h1 className="mt-6 text-5xl font-black leading-tight lg:text-7xl">
+              Moments Of <br />
+              <span className="bg-gradient-to-r from-[#F4B7EA] via-[#D946EF] to-white bg-clip-text text-transparent">
+                Community Impact
+              </span>
             </h1>
 
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-600">
-              Explore highlights from WCWA
-              programs, humanitarian support,
-              education initiatives, women
-              empowerment, and community
-              development activities.
+            <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-300">
+              Explore highlights from WCWA programs, humanitarian support, education initiatives, women empowerment, and community development activities.
             </p>
           </div>
         </Container>
       </section>
 
-      {/* Category Pills */}
-      <section className="py-10">
+      <section className="py-12">
         <Container>
-          <div className="flex flex-wrap gap-4">
-            {[
-              "All",
-              "Education",
-              "Women",
-              "Health",
-              "Relief",
-              "Community",
-            ].map((item) => (
-              <button
-                key={item}
-                className="rounded-full border border-slate-200 bg-white px-6 py-3 font-medium text-slate-700 transition hover:border-blue-900 hover:text-blue-900"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Gallery Grid */}
-      <section className="pb-24 pt-10">
-        <Container>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {gallery.map((item, index) => (
-              <div
-                key={index}
-                className="group overflow-hidden rounded-[32px] bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
-              >
-                {/* Image */}
-                <div className="relative h-[350px] overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition duration-500 group-hover:scale-110"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-
-                  {/* Overlay */}
-                  <div className="absolute bottom-6 left-6">
-                    <span className="rounded-full bg-white/20 px-4 py-2 text-sm text-white backdrop-blur-md">
-                      {item.category}
-                    </span>
-
-                    <h3 className="mt-4 text-2xl font-bold text-white">
-                      {item.title}
-                    </h3>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <GalleryClient initialItems={galleryData || []} />
         </Container>
       </section>
 
       {/* CTA */}
-      <section className="bg-blue-900 py-24 text-white">
+      <section className="pb-24">
         <Container>
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-4xl font-bold lg:text-5xl">
-              Together We Create
-              Lasting Change
+          <div className="rounded-[48px] bg-gradient-to-br from-[#A81D8D] via-[#8B1775] to-[#6E125F] px-10 py-20 text-center text-white shadow-[0_25px_80px_rgba(168,29,141,0.25)] lg:px-20">
+            <h2 className="text-4xl font-black lg:text-6xl">
+              Together We Create <br />
+              <span className="text-[#F6C6EC]">Lasting Change</span>
             </h2>
 
-            <p className="mt-6 text-lg leading-8 text-blue-100">
-              Every image represents hope,
-              empowerment, and sustainable
-              development across Pakistan.
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-purple-100">
+              Every image represents hope, empowerment, and sustainable development across Pakistan.
             </p>
 
-            <button className="mt-10 rounded-full bg-white px-8 py-4 font-semibold text-blue-900 transition hover:scale-105">
+            <button className="mt-10 rounded-full bg-white px-8 py-4 font-bold text-[#8B1775] transition duration-300 hover:scale-105 hover:shadow-lg">
               Become A Partner
             </button>
           </div>

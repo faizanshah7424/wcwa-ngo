@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import { writeClient } from "@/sanity/lib/write-client";
 
-export async function POST(
-  request: Request
-) {
+export async function POST(request: Request) {
   try {
     const body = await request.json();
 
@@ -14,67 +12,40 @@ export async function POST(
       city,
       interest,
       availability,
-      message,
+      motivation,
     } = body;
 
-    // Basic validation
-    if (
-      !fullName ||
-      !email ||
-      !phone ||
-      !city ||
-      !interest ||
-      !availability ||
-      !message
-    ) {
+    // simple validation
+    if (!fullName || !email || !phone || !motivation) {
       return NextResponse.json(
-        {
-          success: false,
-          error:
-            "Please fill all required fields",
-        },
+        { success: false, error: "Missing required fields" },
         { status: 400 }
       );
     }
 
-    // Save to Sanity
-    const result =
-      await writeClient.create({
-        _type: "volunteer",
+    const result = await writeClient.create({
+      _type: "volunteer",
 
-        fullName,
-        email,
-        phone,
-        city,
-        interest,
-        availability,
-        message,
+      fullName,
+      email,
+      phone,
+      city: city || "",
+      interest: interest || "",
+      availability: availability || "",
+      message: motivation, // FIXED mapping
 
-        submittedAt:
-          new Date().toISOString(),
-      });
+      createdAt: new Date().toISOString(),
+    });
 
-    return NextResponse.json(
-      {
-        success: true,
-        message:
-          "Volunteer application submitted successfully",
-        id: result._id,
-      },
-      { status: 201 }
-    );
+    return NextResponse.json({
+      success: true,
+      id: result._id,
+    });
   } catch (error) {
-    console.error(
-      "Volunteer API Error:",
-      error
-    );
+    console.error(error);
 
     return NextResponse.json(
-      {
-        success: false,
-        error:
-          "Something went wrong. Please try again.",
-      },
+      { success: false, error: "Server error" },
       { status: 500 }
     );
   }

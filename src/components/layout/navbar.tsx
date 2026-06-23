@@ -75,11 +75,14 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden lg:flex">
-            <button className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A81D8D] to-[#8B1775] px-7 py-3 font-semibold text-white shadow-[0_12px_40px_rgba(168,29,141,0.35)] transition duration-300 hover:scale-105 hover:shadow-[0_14px_50px_rgba(168,29,141,0.45)]">
+            <Link
+              href="/donate"
+              className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A81D8D] to-[#8B1775] px-7 py-3 font-semibold text-white shadow-[0_12px_40px_rgba(168,29,141,0.35)] transition duration-300 hover:scale-105 hover:shadow-[0_14px_50px_rgba(168,29,141,0.45)]"
+            >
               Support Our Mission
 
               <ArrowRight className="h-4 w-4 transition duration-300 group-hover:translate-x-1" />
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Menu */}
@@ -135,9 +138,12 @@ export default function Navbar() {
                   ))}
 
                   {/* CTA */}
-                  <button className="mt-8 rounded-full bg-gradient-to-r from-[#A81D8D] to-[#8B1775] px-6 py-4 font-semibold text-white shadow-lg transition duration-300 hover:scale-[1.02]">
+                  <Link
+                    href="/donate"
+                    className="mt-8 block text-center rounded-full bg-gradient-to-r from-[#A81D8D] to-[#8B1775] px-6 py-4 font-semibold text-white shadow-lg transition duration-300 hover:scale-[1.02]"
+                  >
                     Support Our Mission
-                  </button>
+                  </Link>
                 </div>
               </SheetContent>
             </Sheet>

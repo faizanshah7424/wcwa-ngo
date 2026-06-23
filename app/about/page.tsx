@@ -8,8 +8,17 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import { client } from "@/sanity/lib/client";
+import { aboutQuery } from "@/sanity/lib/queries";
+import { urlFor } from "@/sanity/lib/image";
+import type { Metadata } from "next";
 
-const timeline = [
+export const metadata: Metadata = {
+  title: "About Us - WCWA NGO",
+  description: "Learn about the mission, vision, values, and journey of Women Children Welfare Association (WCWA) in Pakistan.",
+};
+
+const defaultTimeline = [
   {
     year: "2010",
     title: "WCWA Established",
@@ -48,7 +57,7 @@ const timeline = [
   },
 ];
 
-const values = [
+const defaultValues = [
   "Transparency",
   "Gender Equality",
   "Inclusiveness",
@@ -57,7 +66,33 @@ const values = [
   "Innovation",
 ];
 
-export default function AboutPage() {
+const defaultFocusAreas = [
+  "Education & Literacy",
+  "Women Empowerment",
+  "Humanitarian Assistance",
+  "Climate Resilience",
+];
+
+export default async function AboutPage() {
+  const aboutData = await client.fetch(aboutQuery);
+
+  const heroTitle = aboutData?.heroTitle || "Building Stronger Communities Across Pakistan";
+  const heroDescription = aboutData?.heroDescription || "Women Children Welfare Association (WCWA) is a humanitarian and non-profit organization committed to empowering marginalized communities through education, women empowerment, child protection, healthcare, livelihoods, humanitarian assistance, and climate resilience.";
+
+  const storyTitle = aboutData?.title || "Since 2010, Creating Sustainable Impact";
+  const storyHighlight = aboutData?.highlightText || "Our Story";
+  const descOne = aboutData?.descriptionOne || "Since its establishment, WCWA has continuously expanded humanitarian and development interventions throughout Pakistan, creating opportunities and improving lives.";
+  const descTwo = aboutData?.descriptionTwo || "The organization works across education, women empowerment, child protection, health, livelihoods, climate resilience, and humanitarian assistance to strengthen vulnerable communities.";
+  
+  const storyImage = aboutData?.image ? urlFor(aboutData.image).url() : "/about-wcwa.jpg";
+  const focusAreas = aboutData?.keyFocusAreas || defaultFocusAreas;
+  const values = aboutData?.values || defaultValues;
+  const timeline = aboutData?.timeline || defaultTimeline;
+
+  const vision = aboutData?.vision || "A prosperous, educated, healthy and equitable society where women and children enjoy dignity and equal opportunities.";
+  const mission = aboutData?.mission || "Empowering marginalized communities through education, livelihood support, humanitarian assistance and sustainable development.";
+  const goal = aboutData?.goal || "Creating meaningful long-term social impact across Pakistan through inclusive community development.";
+
   return (
     <main className="bg-[#F8F8FA] text-[#1A1A1F]">
       {/* Hero Section */}
@@ -74,22 +109,11 @@ export default function AboutPage() {
             </span>
 
             <h1 className="mt-8 text-5xl font-black leading-tight lg:text-7xl">
-              Building Stronger
-              <span className="block text-[#F4B7EA]">
-                Communities Across Pakistan
-              </span>
+              {heroTitle}
             </h1>
 
             <p className="mt-8 max-w-3xl text-lg leading-9 text-slate-300">
-              Women Children Welfare Association
-              (WCWA) is a humanitarian and
-              non-profit organization committed to
-              empowering marginalized communities
-              through education, women
-              empowerment, child protection,
-              healthcare, livelihoods,
-              humanitarian assistance, and climate
-              resilience.
+              {heroDescription}
             </p>
           </div>
         </Container>
@@ -105,7 +129,7 @@ export default function AboutPage() {
 
               <div className="relative overflow-hidden rounded-[40px] border border-slate-200 bg-white shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
                 <Image
-                  src="/about-wcwa.jpg"
+                  src={storyImage}
                   alt="WCWA NGO"
                   width={900}
                   height={700}
@@ -117,40 +141,25 @@ export default function AboutPage() {
             {/* Content */}
             <div>
               <span className="font-semibold uppercase tracking-[0.2em] text-[#8B1775]">
-                Our Story
+                {storyHighlight}
               </span>
 
               <h2 className="mt-5 text-4xl font-black leading-tight text-[#1A1A1F] lg:text-5xl">
-                Since 2010,
-                <span className="block text-[#8B1775]">
-                  Creating Sustainable Impact
-                </span>
+                {storyTitle}
               </h2>
 
               <p className="mt-7 text-lg leading-9 text-slate-600">
-                Since its establishment, WCWA has
-                continuously expanded humanitarian
-                and development interventions
-                throughout Pakistan, creating
-                opportunities and improving lives.
+                {descOne}
               </p>
 
-              <p className="mt-5 text-lg leading-9 text-slate-600">
-                The organization works across
-                education, women empowerment,
-                child protection, health,
-                livelihoods, climate resilience,
-                and humanitarian assistance to
-                strengthen vulnerable communities.
-              </p>
+              {descTwo && (
+                <p className="mt-5 text-lg leading-9 text-slate-600">
+                  {descTwo}
+                </p>
+              )}
 
               <div className="mt-8 space-y-4">
-                {[
-                  "Education & Literacy",
-                  "Women Empowerment",
-                  "Humanitarian Assistance",
-                  "Climate Resilience",
-                ].map((item) => (
+                {focusAreas.map((item: string) => (
                   <div
                     key={item}
                     className="flex items-center gap-3"
@@ -175,20 +184,17 @@ export default function AboutPage() {
               {
                 title: "Our Vision",
                 icon: Globe2,
-                description:
-                  "A prosperous, educated, healthy and equitable society where women and children enjoy dignity and equal opportunities.",
+                description: vision,
               },
               {
                 title: "Our Mission",
                 icon: HeartHandshake,
-                description:
-                  "Empowering marginalized communities through education, livelihood support, humanitarian assistance and sustainable development.",
+                description: mission,
               },
               {
                 title: "Our Goal",
                 icon: Target,
-                description:
-                  "Creating meaningful long-term social impact across Pakistan through inclusive community development.",
+                description: goal,
               },
             ].map((item, i) => {
               const Icon = item.icon;
@@ -230,9 +236,9 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-20 border-l border-white/10 pl-8">
-            {timeline.map((item) => (
+            {timeline.map((item: any) => (
               <div
-                key={item.year}
+                key={item.year + item.title}
                 className="relative mb-12"
               >
                 <div className="absolute -left-[42px] top-2 h-5 w-5 rounded-full bg-[#D946EF]" />
@@ -263,7 +269,7 @@ export default function AboutPage() {
             </h2>
 
             <div className="mt-14 flex flex-wrap justify-center gap-4">
-              {values.map((value) => (
+              {values.map((value: string) => (
                 <div
                   key={value}
                   className="rounded-full border border-[#8B1775]/10 bg-[#8B1775]/5 px-8 py-4 font-semibold text-[#8B1775]"
@@ -299,17 +305,20 @@ export default function AboutPage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#8B1775] px-8 py-4 font-semibold text-white transition hover:scale-105"
               >
-                Contact Us
+                {aboutData?.buttonText || "Contact Us"}
                 <ArrowRight className="h-5 w-5" />
               </Link>
 
-              <button className="rounded-full border border-white/20 px-8 py-4 font-semibold transition hover:bg-white/10">
+              <Link
+                href="/donate"
+                className="rounded-full border border-white/20 px-8 py-4 font-semibold transition hover:bg-white/10 inline-flex items-center"
+              >
                 Support Our Mission
-              </button>
+              </Link>
             </div>
           </div>
         </Container>
       </section>
     </main>
   );
-}
+}

@@ -5,7 +5,7 @@ import {
   Map,
 } from "lucide-react";
 
-const sindhDistricts = [
+const defaultSindhDistricts = [
   "Karachi",
   "Jacobabad",
   "Kashmore-Kandhkot",
@@ -24,7 +24,7 @@ const sindhDistricts = [
   "Hyderabad",
 ];
 
-const balochistanDistricts = [
+const defaultBalochistanDistricts = [
   "Quetta",
   "Jaffarabad",
   "Naseerabad",
@@ -32,7 +32,29 @@ const balochistanDistricts = [
   "Usta Muhammad",
 ];
 
-export default function CoverageSection() {
+type CoverageProps = {
+  data?: {
+    province: string;
+    districts: string[];
+    description?: string;
+  }[];
+};
+
+export default function CoverageSection({ data }: CoverageProps = {}) {
+  const sindhDoc = data?.find((p) => p.province === "Sindh");
+  const balochistanDoc = data?.find((p) => p.province === "Balochistan");
+
+  const sindhDistricts =
+    sindhDoc && sindhDoc.districts && sindhDoc.districts.length > 0
+      ? sindhDoc.districts
+      : defaultSindhDistricts;
+
+  const balochistanDistricts =
+    balochistanDoc &&
+    balochistanDoc.districts &&
+    balochistanDoc.districts.length > 0
+      ? balochistanDoc.districts
+      : defaultBalochistanDistricts;
   return (
     <section className="relative overflow-hidden bg-[#FCFAFB] py-32">
       {/* Background Glow */}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "../common/container";
 import FadeUp from "../common/fade-up";
+import { urlFor } from "@/sanity/lib/image";
 
 import {
   GraduationCap,
@@ -10,7 +11,21 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-export default function MeetCEO() {
+type MeetCEOProps = {
+  data?: {
+    ceoName?: string;
+    ceoRole?: string;
+    ceoImage?: any;
+    ceoBio?: string;
+  };
+};
+
+export default function MeetCEO({ data }: MeetCEOProps = {}) {
+  const name = data?.ceoName || "Abdul Rasheed Khoso";
+  const role = data?.ceoRole || "Founder & Chief Executive Officer (CEO)";
+  const bio = data?.ceoBio || "Abdul Rasheed Khoso is the Founder and CEO of WCWA, dedicated to advancing education, women empowerment, humanitarian assistance, child protection, and sustainable development initiatives across Pakistan since 2010.";
+  const imageSrc = data?.ceoImage ? urlFor(data.ceoImage).url() : "/our-ceo.png";
+
   return (
     <section className="relative overflow-hidden bg-[#FCFAFB] py-32">
       {/* Background Glow */}
@@ -29,8 +44,8 @@ export default function MeetCEO() {
               {/* Image Card */}
               <div className="relative overflow-hidden rounded-[42px] border border-[#A81D8D]/10 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                 <Image
-                  src="/our-ceo.png"
-                  alt="Abdul Rasheed Khoso"
+                  src={imageSrc}
+                  alt={name}
                   width={700}
                   height={900}
                   priority
@@ -44,7 +59,7 @@ export default function MeetCEO() {
                   </p>
 
                   <h3 className="mt-1 text-2xl font-bold text-slate-900">
-                    Abdul Rasheed Khoso
+                    {name}
                   </h3>
                 </div>
               </div>
@@ -70,34 +85,21 @@ export default function MeetCEO() {
               {/* CEO Info */}
               <div className="mt-8">
                 <h3 className="text-3xl font-bold text-slate-900">
-                  Abdul Rasheed Khoso
+                  {name}
                 </h3>
 
                 <p className="mt-2 text-lg font-medium text-[#8B1775]">
-                  Founder & Chief Executive Officer (CEO)
+                  {role}
                 </p>
               </div>
 
               {/* Description */}
               <p className="mt-8 text-lg leading-9 text-slate-600">
-                Abdul Rasheed Khoso is the
-                Founder and CEO of WCWA,
-                dedicated to advancing
-                education, women empowerment,
-                humanitarian assistance, child
-                protection, and sustainable
-                development initiatives across
-                Pakistan since 2010.
+                {bio}
               </p>
 
               <p className="mt-5 text-lg leading-9 text-slate-600">
-                Under his leadership, WCWA
-                continues to strengthen
-                communities through impactful
-                programs that improve access to
-                education, livelihoods, health,
-                and social protection for
-                vulnerable populations.
+                Under his leadership, WCWA continues to strengthen communities through impactful programs that improve access to education, livelihoods, health, and social protection for vulnerable populations.
               </p>
 
               {/* Impact Cards */}
@@ -165,4 +167,4 @@ export default function MeetCEO() {
       </Container>
     </section>
   );
-}
+}

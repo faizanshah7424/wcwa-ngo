@@ -2,20 +2,22 @@
 import Image from "next/image";
 import Container from "@/src/components/common/container";
 import FadeUp from "@/src/components/common/fade-up";
+import { client } from "@/sanity/lib/client";
+import { teamQuery, aboutQuery } from "@/sanity/lib/queries";
+import { urlFor } from "@/sanity/lib/image";
 
 import {
   HeartHandshake,
   ShieldCheck,
   Users,
-  ArrowRight,
 } from "lucide-react";
 
-const leaders = [ 
+const defaultLeaders = [ 
   {
     name: "Abdul Rasheed Khoso",
     role:
       "Founder & Chief Executive Officer (CEO)",
-    image: "/ceo.jpg",
+    image: "/our-ceo.png",
   },
   {
     name: "Director Name",
@@ -50,7 +52,23 @@ const leadershipValues = [
   },
 ];
 
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const [teamData, aboutData] = await Promise.all([
+    client.fetch(teamQuery),
+    client.fetch(aboutQuery),
+  ]);
+
+  const displaysLeaders = teamData && teamData.length > 0 ? teamData : defaultLeaders;
+
+  const ceoName = aboutData?.ceoName || "Abdul Rasheed Khoso";
+  const ceoRole = aboutData?.ceoRole || "Founder & Chief Executive Officer (CEO)";
+  const ceoImage = aboutData?.ceoImage ? urlFor(aboutData.ceoImage).url() : "/our-ceo.png";
+  const ceoMessage = aboutData?.ceoMessage || "Real transformation begins when communities are empowered with education, dignity, and opportunity.";
+  
+  const defaultCeoBio = "Abdul Rasheed Khoso is the Founder and Chief Executive Officer of WCWA, leading impactful initiatives in education, women empowerment, humanitarian assistance, child protection, and sustainable community development across Pakistan.\n\nSince 2010, under his leadership, WCWA has worked to improve access to education, livelihoods, healthcare, humanitarian relief, and social protection for vulnerable communities.\n\nHis vision focuses on empowering communities through dignity, opportunity, inclusion, and sustainable development initiatives.";
+  const ceoBio = aboutData?.ceoBio || defaultCeoBio;
+  const ceoBioParagraphs = ceoBio.split("\n").filter(Boolean);
+
   return (
     <main className="overflow-hidden bg-[#FCFAFB]">
       {/* Hero Section */}
@@ -99,8 +117,8 @@ export default function LeadershipPage() {
                 {/* Image Card */}
                 <div className="relative overflow-hidden rounded-[42px] border border-[#A81D8D]/10 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                   <Image
-                    src="/ceo.jpg"
-                    alt="Abdul Rasheed Khoso"
+                    src={ceoImage}
+                    alt={ceoName}
                     width={700}
                     height={900}
                     priority
@@ -114,7 +132,7 @@ export default function LeadershipPage() {
                     </p>
 
                     <h3 className="mt-1 text-2xl font-bold text-slate-900">
-                      Abdul Rasheed Khoso
+                      {ceoName}
                     </h3>
                   </div>
                 </div>
@@ -129,69 +147,35 @@ export default function LeadershipPage() {
                 </span>
 
                 <h2 className="mt-6 text-4xl font-black leading-tight text-slate-900 lg:text-6xl">
-                  Abdul Rasheed
-                  <span className="block bg-gradient-to-r from-[#A81D8D] to-[#7D1469] bg-clip-text text-transparent">
-                    Khoso
-                  </span>
+                  {ceoName}
                 </h2>
 
                 <p className="mt-4 text-xl font-medium text-[#8B1775]">
-                  Founder & Chief Executive
-                  Officer (CEO)
+                  {ceoRole}
                 </p>
 
                 {/* Description */}
                 <div className="mt-8 space-y-6 text-lg leading-9 text-slate-600">
-                  <p>
-                    Abdul Rasheed Khoso is the
-                    Founder and Chief Executive
-                    Officer of WCWA, leading
-                    impactful initiatives in
-                    education, women empowerment,
-                    humanitarian assistance,
-                    child protection, and
-                    sustainable community
-                    development across Pakistan.
-                  </p>
-
-                  <p>
-                    Since 2010, under his
-                    leadership, WCWA has worked
-                    to improve access to
-                    education, livelihoods,
-                    healthcare, humanitarian
-                    relief, and social protection
-                    for vulnerable communities.
-                  </p>
-
-                  <p>
-                    His vision focuses on
-                    empowering communities
-                    through dignity, opportunity,
-                    inclusion, and sustainable
-                    development initiatives.
-                  </p>
+                  {ceoBioParagraphs.map((para: string, idx: number) => (
+                    <p key={idx}>{para}</p>
+                  ))}
                 </div>
 
                 {/* Quote Card */}
                 <div className="mt-10 rounded-[32px] border border-[#A81D8D]/10 bg-gradient-to-br from-[#A81D8D]/5 to-[#7D1469]/5 p-8">
                   <p className="text-lg italic leading-9 text-slate-700">
-                    “Real transformation begins
-                    when communities are empowered
-                    with education, dignity, and
-                    opportunity.”
+                    “{ceoMessage}”
                   </p>
                 </div>
 
                 {/* Signature */}
                 <div className="mt-10 border-t border-slate-200 pt-6">
                   <h3 className="text-xl font-bold text-slate-900">
-                    Abdul Rasheed Khoso
+                    {ceoName}
                   </h3>
 
                   <p className="text-[#8B1775]">
-                    Founder & Chief Executive
-                    Officer (CEO)
+                    {ceoRole}
                   </p>
 
                   <p className="text-slate-500">
@@ -272,33 +256,41 @@ export default function LeadershipPage() {
           </FadeUp>
 
           <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {leaders.map((leader) => (
-              <FadeUp key={leader.name}>
-                <div className="group overflow-hidden rounded-[36px] border border-[#A81D8D]/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(168,29,141,0.12)]">
-                  
-                  <div className="relative h-[420px] overflow-hidden">
-                    <Image
-                      src={leader.image}
-                      alt={leader.name}
-                      fill
-                      className="object-cover transition duration-700 group-hover:scale-105"
-                    />
+            {displaysLeaders.map((leader: any) => {
+              const imageUrl = typeof leader.image === "string"
+                ? leader.image
+                : leader.image
+                  ? urlFor(leader.image).url()
+                  : "/our-ceo.png";
+
+              return (
+                <FadeUp key={leader.name}>
+                  <div className="group overflow-hidden rounded-[36px] border border-[#A81D8D]/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(168,29,141,0.12)]">
+                    
+                    <div className="relative h-[420px] overflow-hidden">
+                      <Image
+                        src={imageUrl}
+                        alt={leader.name}
+                        fill
+                        className="object-cover transition duration-700 group-hover:scale-105"
+                      />
+                    </div>
+
+                    <div className="p-8 text-center">
+                      <h3 className="text-2xl font-bold text-slate-900">
+                        {leader.name}
+                      </h3>
+
+                      <div className="mx-auto mt-3 h-[2px] w-12 rounded-full bg-[#A81D8D]" />
+
+                      <p className="mt-4 font-medium text-[#8B1775]">
+                        {leader.role}
+                      </p>
+                    </div>
                   </div>
-
-                  <div className="p-8 text-center">
-                    <h3 className="text-2xl font-bold text-slate-900">
-                      {leader.name}
-                    </h3>
-
-                    <div className="mx-auto mt-3 h-[2px] w-12 rounded-full bg-[#A81D8D]" />
-
-                    <p className="mt-4 font-medium text-[#8B1775]">
-                      {leader.role}
-                    </p>
-                  </div>
-                </div>
-              </FadeUp>
-            ))}
+                </FadeUp>
+              );
+            })}
           </div>
         </Container>
       </section>

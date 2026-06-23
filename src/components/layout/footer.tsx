@@ -42,9 +42,12 @@ export default function Footer() {
               </p>
             </div>
 
-            <button className="rounded-full bg-white px-8 py-4 font-semibold text-[#8B1775] transition duration-300 hover:scale-105">
+            <Link
+              href="/donate"
+              className="rounded-full bg-white px-8 py-4 font-bold text-[#8B1775] transition duration-300 hover:scale-105"
+            >
               Support Our Mission
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -118,19 +121,19 @@ export default function Footer() {
 
             <div className="mt-6 flex flex-col gap-4">
               {[
-                "Home",
-                "About",
-                "Programs",
-                "Leadership",
-                "Coverage",
-                "Contact",
+                { name: "Home", href: "/" },
+                { name: "About", href: "/about" },
+                { name: "Programs", href: "/programs" },
+                { name: "Leadership", href: "/leadership" },
+                { name: "Coverage", href: "/coverage" },
+                { name: "Contact", href: "/contact" },
               ].map((item) => (
                 <Link
-                  key={item}
-                  href="/"
+                  key={item.name}
+                  href={item.href}
                   className="group flex items-center justify-between text-purple-100/75 transition hover:text-white"
                 >
-                  {item}
+                  {item.name}
 
                   <ArrowUpRight className="h-4 w-4 opacity-0 transition group-hover:opacity-100" />
                 </Link>
