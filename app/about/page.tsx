@@ -133,7 +133,7 @@ export default async function AboutPage() {
                   alt="WCWA NGO"
                   width={900}
                   height={700}
-                  className="h-[600px] w-full object-cover"
+                  className="h-[300px] sm:h-[450px] md:h-[600px] w-full object-cover"
                 />
               </div>
             </div>

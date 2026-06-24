@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, ArrowRight } from "lucide-react";
@@ -14,6 +15,8 @@ import {
 } from "@/components/ui/sheet";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#6E125F]/90 backdrop-blur-2xl transition-all duration-300">
       
@@ -87,7 +90,7 @@ export default function Navbar() {
 
           {/* Mobile Menu */}
           <div className="lg:hidden">
-            <Sheet>
+            <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <button className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl transition duration-300 hover:bg-white/20">
                   <Menu className="h-6 w-6 text-white" />
@@ -131,6 +134,7 @@ export default function Navbar() {
                     <Link
                       key={item.name}
                       href={item.href}
+                      onClick={() => setOpen(false)}
                       className="rounded-2xl px-5 py-4 text-base font-semibold text-purple-100 transition duration-300 hover:bg-white/10 hover:text-white"
                     >
                       {item.name}
@@ -140,6 +144,7 @@ export default function Navbar() {
                   {/* CTA */}
                   <Link
                     href="/donate"
+                    onClick={() => setOpen(false)}
                     className="mt-8 block text-center rounded-full bg-gradient-to-r from-[#A81D8D] to-[#8B1775] px-6 py-4 font-semibold text-white shadow-lg transition duration-300 hover:scale-[1.02]"
                   >
                     Support Our Mission
