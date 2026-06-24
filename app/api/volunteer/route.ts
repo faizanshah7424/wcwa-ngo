@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { writeClient } from "@/sanity/lib/write-client";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
