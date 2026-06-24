@@ -1,12 +1,23 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2026-05-27.dahlia",
-});
-
 export async function POST(req: Request) {
   try {
+    // Stripe not configured yet
+    if (!process.env.STRIPE_SECRET_KEY) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Donation system is temporarily unavailable.",
+        },
+        { status: 503 }
+      );
+    }
+
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+      apiVersion: "2026-05-27.dahlia",
+    });
+
     const body = await req.json();
     const { amount, email } = body;
 
@@ -40,6 +51,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ url: session.url });
   } catch (error) {
     console.error(error);
+
     return NextResponse.json(
       { error: "Stripe error" },
       { status: 500 }
